@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: 
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.8) 0%, transparent 50%),
+        radial-gradient(circle at 90% 40%, rgba(173,216,230,0.6) 0%, transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(221,160,221,0.5) 0%, transparent 50%),
+        linear-gradient(135deg, #E6E6FA 0%, #B0C4DE 15%, #87CEEB 30%, #DDA0DD 45%, #E0B0FF 60%, #F0F8FF 75%, #E6E6FA 90%, #B0C4DE 100%);
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow: hidden;
+    animation: videoFlow 8s ease-in-out infinite;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+        linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.9) 20%, transparent 40%),
+        linear-gradient(-45deg, transparent 0%, rgba(255,255,255,0.7) 25%, transparent 50%),
+        linear-gradient(90deg, transparent 0%, rgba(173,216,230,0.6) 30%, transparent 60%),
+        linear-gradient(90deg, rgba(255,255,255,0.6) 2px, transparent 2px),
+        linear-gradient(0deg, rgba(255,255,255,0.6) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,0.4) 1px, transparent 1px);
+    background-size: 200% 200%, 150% 150%, 180% 180%, 20px 20px, 20px 20px, 10px 10px, 10px 10px;
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0 0, 0 0, 5px 5px, 5px 5px;
+    pointer-events: none;
+    animation: lightStreaks 6s ease-in-out infinite;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.4) 0%, transparent 30%),
+        radial-gradient(ellipse at 90% 35%, rgba(173,216,230,0.3) 0%, transparent 25%),
+        repeating-linear-gradient(45deg, transparent 0px, rgba(255,255,255,0.08) 1px, transparent 3px),
+        repeating-linear-gradient(-45deg, transparent 0px, rgba(255,255,255,0.06) 1px, transparent 4px),
+        repeating-linear-gradient(90deg, transparent 0px, rgba(255,255,255,0.05) 1px, transparent 5px),
+        repeating-linear-gradient(0deg, transparent 0px, rgba(255,255,255,0.04) 1px, transparent 6px);
+    background-size: 200% 200%, 150% 150%, 15px 15px, 20px 20px, 25px 25px, 30px 30px;
+    background-position: 0% 0%, 0% 0%, 0 0, 0 0, 0 0, 0 0;
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite, fabricWrinkle 8s ease-in-out infinite;
+}
+
+@keyframes videoFlow {
+    0%, 100% { background-position: 0% 0%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+}
+
+@keyframes lightStreaks {
+    0%, 100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0 0, 0 0, 5px 5px, 5px 5px; opacity: 0.8; }
+    25% { background-position: 100% 50%, 75% 25%, 80% 40%, 40px 40px, 40px 40px, 35px 35px, 35px 35px; opacity: 1; }
+    50% { background-position: 100% 100%, 100% 75%, 100% 80%, 80px 80px, 80px 80px, 75px 75px, 75px 75px; opacity: 0.9; }
+    75% { background-position: 50% 100%, 25% 100%, 40% 100%, 40px 80px, 40px 80px, 35px 75px, 35px 75px; opacity: 0.7; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes fabricWrinkle {
+    0%, 100% { background-position: 0% 0%, 0% 0%, 0 0, 0 0, 0 0, 0 0; opacity: 0.8; }
+    25% { background-position: 50% 25%, 25% 50%, 5px 5px, 10px 10px, 15px 15px, 20px 20px; opacity: 1; }
+    50% { background-position: 100% 50%, 50% 100%, 10px 10px, 20px 20px, 25px 25px, 30px 30px; opacity: 0.9; }
+    75% { background-position: 50% 75%, 75% 50%, 15px 15px, 10px 10px, 5px 5px, 0 0; opacity: 0.7; }
+}
+
+/* 艺术字样式 */
+.artistic-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.main-title {
+    font-family: 'Courier New', 'Courier', monospace;
+    font-size: 1rem;
+    font-weight: normal;
+    background: linear-gradient(45deg, #FFFFFF, #CCCCCC, #999999, #666666, #333333, #000000);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.6),
+        0 0 20px rgba(173, 216, 230, 0.4);
+    margin: 0.5rem 0;
+    letter-spacing: 0.05em;
+    animation: textFade 5s ease-in-out infinite, colorShift 8s ease-in-out infinite;
+    animation-delay: 1.25s;
+}
+
+.top-text, .bottom-text {
+    font-family: 'Courier New', 'Courier', monospace;
+    font-size: 1rem;
+    font-weight: normal;
+    background: linear-gradient(45deg, #FFFFFF, #CCCCCC, #999999, #666666, #333333, #000000);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.6),
+        0 0 20px rgba(173, 216, 230, 0.4);
+    margin: 0.5rem 0;
+    letter-spacing: 0.05em;
+    animation: textFade 5s ease-in-out infinite, colorShift 8s ease-in-out infinite;
+}
+
+.top-text {
+    animation-delay: 0s;
+}
+
+.bottom-text {
+    animation-delay: 2.5s;
+}
+
+@keyframes textFade {
+    0%, 100% { opacity: 0.6; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes colorShift {
+    0%, 100% { 
+        background-position: 0% 50%;
+        filter: hue-rotate(0deg) brightness(1);
+    }
+    16.67% { 
+        background-position: 20% 50%;
+        filter: hue-rotate(60deg) brightness(1.1);
+    }
+    33.33% { 
+        background-position: 40% 50%;
+        filter: hue-rotate(120deg) brightness(0.9);
+    }
+    50% { 
+        background-position: 60% 50%;
+        filter: hue-rotate(180deg) brightness(1.2);
+    }
+    66.67% { 
+        background-position: 80% 50%;
+        filter: hue-rotate(240deg) brightness(0.8);
+    }
+    83.33% { 
+        background-position: 100% 50%;
+        filter: hue-rotate(300deg) brightness(1);
+    }
+}
+
+
+
+
