@@ -7,12 +7,34 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="artistic-text">
+    <div class="artistic-text" id="intro">
         <p class="top-text">link-click</p>
         <h1 class="main-title">say you love me</h1>
         <p class="bottom-text">click-start</p>
     </div>
     
+    <section class="stage" id="stage" aria-hidden="true">
+        <div class="player">
+            <button class="cover-wrap" id="coverBtn" type="button" aria-label="播放或暂停">
+                <img id="cover" alt="封面">
+                <span class="cover-fallback" id="coverFallback" aria-hidden="true">♪</span>
+                <span class="cover-ring"></span>
+            </button>
+            <div class="lyrics" id="lyrics"></div>
+            <div class="transport">
+                <span id="timeCurrent">0:00</span>
+                <div class="progress" id="progress" role="slider"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                     aria-label="播放进度" tabindex="0">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span id="timeTotal">0:00</span>
+            </div>
+            <p class="hint" id="hint"></p>
+        </div>
+    </section>
+
+    <audio id="audio" preload="metadata"></audio>
     <script src="script.js"></script>
 </body>
 </html>

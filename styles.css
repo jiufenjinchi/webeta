@@ -5,13 +5,13 @@
 }
 
 body {
-    background: 
+    font-family: 'Courier New', 'Courier', 'PingFang SC', 'Microsoft YaHei', monospace;
+    background:
         radial-gradient(circle at 80% 20%, rgba(255,255,255,0.8) 0%, transparent 50%),
         radial-gradient(circle at 90% 40%, rgba(173,216,230,0.6) 0%, transparent 40%),
         radial-gradient(circle at 70% 60%, rgba(221,160,221,0.5) 0%, transparent 50%),
         linear-gradient(135deg, #E6E6FA 0%, #B0C4DE 15%, #87CEEB 30%, #DDA0DD 45%, #E0B0FF 60%, #F0F8FF 75%, #E6E6FA 90%, #B0C4DE 100%);
     background-size: 400% 400%;
-    background-attachment: fixed;
     min-height: 100vh;
     overflow: hidden;
     animation: videoFlow 8s ease-in-out infinite;
@@ -21,16 +21,12 @@ body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: 
+    background:
         linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.9) 20%, transparent 40%),
-        linear-gradient(-45deg, transparent 0%, rgba(255,255,255,0.7) 25%, transparent 50%),
-        linear-gradient(90deg, transparent 0%, rgba(173,216,230,0.6) 30%, transparent 60%),
-        linear-gradient(90deg, rgba(255,255,255,0.6) 2px, transparent 2px),
-        linear-gradient(0deg, rgba(255,255,255,0.6) 2px, transparent 2px),
-        linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255,255,255,0.4) 1px, transparent 1px);
-    background-size: 200% 200%, 150% 150%, 180% 180%, 20px 20px, 20px 20px, 10px 10px, 10px 10px;
-    background-position: 0% 0%, 0% 0%, 0% 0%, 0 0, 0 0, 5px 5px, 5px 5px;
+        linear-gradient(-45deg, transparent 0%, rgba(255,255,255,0.6) 25%, transparent 50%),
+        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 200% 200%, 150% 150%, 20px 20px, 20px 20px;
     pointer-events: none;
     animation: lightStreaks 6s ease-in-out infinite;
 }
@@ -39,17 +35,12 @@ body::after {
     content: '';
     position: fixed;
     inset: 0;
-    background: 
+    background:
         radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.4) 0%, transparent 30%),
         radial-gradient(ellipse at 90% 35%, rgba(173,216,230,0.3) 0%, transparent 25%),
-        repeating-linear-gradient(45deg, transparent 0px, rgba(255,255,255,0.08) 1px, transparent 3px),
-        repeating-linear-gradient(-45deg, transparent 0px, rgba(255,255,255,0.06) 1px, transparent 4px),
-        repeating-linear-gradient(90deg, transparent 0px, rgba(255,255,255,0.05) 1px, transparent 5px),
-        repeating-linear-gradient(0deg, transparent 0px, rgba(255,255,255,0.04) 1px, transparent 6px);
-    background-size: 200% 200%, 150% 150%, 15px 15px, 20px 20px, 25px 25px, 30px 30px;
-    background-position: 0% 0%, 0% 0%, 0 0, 0 0, 0 0, 0 0;
+        repeating-linear-gradient(45deg, transparent 0px, rgba(255,255,255,0.08) 1px, transparent 3px);
     pointer-events: none;
-    animation: glowPulse 4s ease-in-out infinite, fabricWrinkle 8s ease-in-out infinite;
+    animation: glowPulse 4s ease-in-out infinite;
 }
 
 @keyframes videoFlow {
@@ -60,22 +51,19 @@ body::after {
 }
 
 @keyframes lightStreaks {
-    0%, 100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0 0, 0 0, 5px 5px, 5px 5px; opacity: 0.8; }
-    25% { background-position: 100% 50%, 75% 25%, 80% 40%, 40px 40px, 40px 40px, 35px 35px, 35px 35px; opacity: 1; }
-    50% { background-position: 100% 100%, 100% 75%, 100% 80%, 80px 80px, 80px 80px, 75px 75px, 75px 75px; opacity: 0.9; }
-    75% { background-position: 50% 100%, 25% 100%, 40% 100%, 40px 80px, 40px 80px, 35px 75px, 35px 75px; opacity: 0.7; }
+    0%, 100% {
+        background-position: 0% 0%, 0% 0%, 0 0, 0 0;
+        opacity: 0.8;
+    }
+    50% {
+        background-position: 100% 100%, 100% 50%, 40px 40px, 40px 40px;
+        opacity: 1;
+    }
 }
 
 @keyframes glowPulse {
     0%, 100% { opacity: 0.6; transform: scale(1); }
     50% { opacity: 1; transform: scale(1.1); }
-}
-
-@keyframes fabricWrinkle {
-    0%, 100% { background-position: 0% 0%, 0% 0%, 0 0, 0 0, 0 0, 0 0; opacity: 0.8; }
-    25% { background-position: 50% 25%, 25% 50%, 5px 5px, 10px 10px, 15px 15px, 20px 20px; opacity: 1; }
-    50% { background-position: 100% 50%, 50% 100%, 10px 10px, 20px 20px, 25px 25px, 30px 30px; opacity: 0.9; }
-    75% { background-position: 50% 75%, 75% 50%, 15px 15px, 10px 10px, 5px 5px, 0 0; opacity: 0.7; }
 }
 
 /* 艺术字样式 */
@@ -89,6 +77,8 @@ body::after {
     pointer-events: none;
 }
 
+.top-text,
+.bottom-text,
 .main-title {
     font-family: 'Courier New', 'Courier', monospace;
     font-size: 1rem;
@@ -98,25 +88,7 @@ body::after {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 
-        0 0 10px rgba(255, 255, 255, 0.6),
-        0 0 20px rgba(173, 216, 230, 0.4);
-    margin: 0.5rem 0;
-    letter-spacing: 0.05em;
-    animation: textFade 5s ease-in-out infinite, colorShift 8s ease-in-out infinite;
-    animation-delay: 1.25s;
-}
-
-.top-text, .bottom-text {
-    font-family: 'Courier New', 'Courier', monospace;
-    font-size: 1rem;
-    font-weight: normal;
-    background: linear-gradient(45deg, #FFFFFF, #CCCCCC, #999999, #666666, #333333, #000000);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 
+    text-shadow:
         0 0 10px rgba(255, 255, 255, 0.6),
         0 0 20px rgba(173, 216, 230, 0.4);
     margin: 0.5rem 0;
@@ -124,46 +96,278 @@ body::after {
     animation: textFade 5s ease-in-out infinite, colorShift 8s ease-in-out infinite;
 }
 
-.top-text {
-    animation-delay: 0s;
-}
-
-.bottom-text {
-    animation-delay: 2.5s;
-}
+.top-text    { animation-delay: 0s; }
+.main-title  { animation-delay: 1.25s; }
+.bottom-text { animation-delay: 2.5s; }
 
 @keyframes textFade {
     0%, 100% { opacity: 0.6; transform: scale(0.95); }
-    50% { opacity: 1; transform: scale(1.05); }
+    50%      { opacity: 1;   transform: scale(1.05); }
 }
 
 @keyframes colorShift {
-    0%, 100% { 
-        background-position: 0% 50%;
-        filter: hue-rotate(0deg) brightness(1);
-    }
-    16.67% { 
-        background-position: 20% 50%;
-        filter: hue-rotate(60deg) brightness(1.1);
-    }
-    33.33% { 
-        background-position: 40% 50%;
-        filter: hue-rotate(120deg) brightness(0.9);
-    }
-    50% { 
-        background-position: 60% 50%;
-        filter: hue-rotate(180deg) brightness(1.2);
-    }
-    66.67% { 
-        background-position: 80% 50%;
-        filter: hue-rotate(240deg) brightness(0.8);
-    }
-    83.33% { 
-        background-position: 100% 50%;
-        filter: hue-rotate(300deg) brightness(1);
+    0%, 100% { background-position: 0% 50%;   filter: hue-rotate(0deg)   brightness(1); }
+    16.67%   { background-position: 20% 50%;  filter: hue-rotate(60deg)  brightness(1.1); }
+    33.33%   { background-position: 40% 50%;  filter: hue-rotate(120deg) brightness(0.9); }
+    50%      { background-position: 60% 50%;  filter: hue-rotate(180deg) brightness(1.2); }
+    66.67%   { background-position: 80% 50%;  filter: hue-rotate(240deg) brightness(0.8); }
+    83.33%   { background-position: 100% 50%; filter: hue-rotate(300deg) brightness(1); }
+}
+
+body.is-open {
+    cursor: default;
+}
+
+.artistic-text.is-leave {
+    animation: introLeave 0.7s ease forwards;
+}
+
+@keyframes introLeave {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.96);
     }
 }
 
+.stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 6vh 1.25rem 4vh;
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
 
+.stage.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
 
+.player {
+    width: min(440px, 100%);
+    margin: auto;
+    text-align: center;
+    color: #1c1c1c;
+}
 
+.cover-wrap {
+    position: relative;
+    width: min(46vw, 240px);
+    aspect-ratio: 1;
+    margin: 0 auto 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow:
+        0 18px 50px rgba(70, 70, 110, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+    overflow: hidden;
+    cursor: pointer;
+    transform: translateY(12px) scale(0.96);
+    opacity: 0;
+}
+
+.stage.is-open .cover-wrap {
+    animation: riseIn 0.9s ease 0.05s forwards;
+}
+
+.cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cover-wrap.is-missing img {
+    display: none;
+}
+
+.cover-fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 3rem;
+    letter-spacing: 0.08em;
+    color: rgba(30, 30, 40, 0.72);
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.85), transparent 45%),
+        linear-gradient(145deg, #d7e4f5, #e7d4f2 55%, #f7fbff);
+}
+
+.cover-wrap.is-missing .cover-fallback {
+    display: flex;
+}
+
+.cover-ring {
+    position: absolute;
+    inset: 8px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+}
+
+body.is-playing .cover-ring {
+    animation: ringPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes riseIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ringPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15); }
+    50%      { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.08); }
+}
+
+.lyrics,
+.transport,
+.hint {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.stage.is-open .lyrics    { animation: riseIn 0.8s ease 0.18s forwards; }
+.stage.is-open .transport { animation: riseIn 0.8s ease 0.28s forwards; }
+.stage.is-open .hint      { animation: riseIn 0.8s ease 0.38s forwards; }
+
+.lyrics {
+    position: relative;
+    height: 11rem;
+    margin: 1.35rem 0 1.1rem;
+    overflow: hidden;
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.lyrics-track {
+    transition: transform 0.45s ease;
+}
+
+.lyric-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.35rem 0.5rem;
+    line-height: 1.45;
+    letter-spacing: 0.05em;
+    color: rgba(20, 20, 30, 0.28);
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.lyric-line .lyric-en {
+    font-size: 0.95rem;
+    font-weight: normal;
+}
+
+.lyric-line .lyric-zh {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    opacity: 0.78;
+}
+
+.lyric-line.is-active {
+    color: #16161c;
+    transform: scale(1.03);
+}
+
+.lyric-line.is-active .lyric-zh {
+    opacity: 0.88;
+}
+
+.lyric-line.is-static {
+    color: rgba(20, 20, 30, 0.62);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.transport {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.7rem;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: rgba(20, 20, 30, 0.55);
+}
+
+.progress {
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(20, 20, 30, 0.12);
+    cursor: pointer;
+    position: relative;
+}
+
+.progress::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: rgba(20, 20, 30, 0.72);
+}
+
+.hint {
+    min-height: 1.2rem;
+    margin-top: 0.85rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: rgba(20, 20, 30, 0.48);
+}
+
+@media (max-width: 640px) {
+    .cover-wrap {
+        width: min(58vw, 220px);
+    }
+
+    .lyrics {
+        height: 8.2rem;
+    }
+}
+
+/* 减少动效偏好：关闭循环动画，同时保证播放器元素可见 */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    body::before,
+    body::after,
+    .top-text,
+    .bottom-text,
+    .main-title,
+    .cover-ring,
+    .artistic-text.is-leave {
+        animation: none !important;
+    }
+
+    .stage.is-open .cover-wrap,
+    .stage.is-open .lyrics,
+    .stage.is-open .transport,
+    .stage.is-open .hint {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .lyrics-track {
+        transition: none;
+    }
+}
