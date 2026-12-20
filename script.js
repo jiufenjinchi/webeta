@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function showPlayError() {
         hint.textContent = missingAudio
             ? "把音乐文件命名为 music.mp3，放在页面同一目录"
-            : "The browser blocked playback. Click the cover again";
+            : "The browser blocked playback-Click the cover again";
     }
 
     function renderLyrics() {
