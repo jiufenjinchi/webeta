@@ -6,64 +6,153 @@
 
 body {
     font-family: 'Courier New', 'Courier', 'PingFang SC', 'Microsoft YaHei', monospace;
-    background:
-        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.8) 0%, transparent 50%),
-        radial-gradient(circle at 90% 40%, rgba(173,216,230,0.6) 0%, transparent 40%),
-        radial-gradient(circle at 70% 60%, rgba(221,160,221,0.5) 0%, transparent 50%),
-        linear-gradient(135deg, #E6E6FA 0%, #B0C4DE 15%, #87CEEB 30%, #DDA0DD 45%, #E0B0FF 60%, #F0F8FF 75%, #E6E6FA 90%, #B0C4DE 100%);
-    background-size: 400% 400%;
+    background-color: #0b2534;
+    background-image:
+        radial-gradient(ellipse 55% 46% at 65% 30%, rgba(248, 170, 154, 0.74) 0%, rgba(236, 148, 138, 0.30) 40%, transparent 68%),
+        radial-gradient(ellipse 52% 46% at 35% 70%, rgba(244, 164, 150, 0.68) 0%, rgba(226, 144, 136, 0.26) 40%, transparent 68%),
+        radial-gradient(ellipse 58% 52% at 48% 40%, rgba(56, 170, 192, 0.50) 0%, transparent 70%),
+        radial-gradient(ellipse 62% 58% at 76% 76%, rgba(12, 72, 118, 0.68) 0%, transparent 74%),
+        linear-gradient(135deg, #0a2230 0%, #15465c 30%, #1e6278 52%, #12394c 76%, #071923 100%);
+    background-size: 140% 140%;
     min-height: 100vh;
     overflow: hidden;
-    animation: videoFlow 8s ease-in-out infinite;
+    animation: warmCoolFlow 16s ease-in-out infinite;
 }
 
+/* cover.jpg 模糊晕开，叠加明显暖色光斑，缓慢漂移缩放 */
 body::before {
     content: '';
     position: fixed;
-    inset: 0;
-    background:
-        linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.9) 20%, transparent 40%),
-        linear-gradient(-45deg, transparent 0%, rgba(255,255,255,0.6) 25%, transparent 50%),
-        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(255,255,255,0.5) 1px, transparent 1px);
-    background-size: 200% 200%, 150% 150%, 20px 20px, 20px 20px;
+    inset: -18%;
+    background-image:
+        radial-gradient(circle at 72% 22%, rgba(250, 176, 158, 0.74) 0%, rgba(240, 154, 144, 0.32) 42%, transparent 66%),
+        radial-gradient(circle at 26% 78%, rgba(246, 166, 152, 0.68) 0%, rgba(224, 142, 136, 0.28) 42%, transparent 68%),
+        url("cover.jpg");
+    background-size: 100% 100%, 100% 100%, cover;
+    background-position: 72% 22%, 26% 78%, center;
+    background-repeat: no-repeat;
+    filter: blur(38px) saturate(1.65) brightness(0.94) contrast(1.06);
+    transform: scale(1.18) rotate(-2deg);
+    opacity: 0.96;
     pointer-events: none;
-    animation: lightStreaks 6s ease-in-out infinite;
+    will-change: transform, filter;
+    animation: coverDrift 14s ease-in-out infinite alternate;
 }
 
+/* 噪点 + 随机间距网格/斜纹 + 暗角；全部线性匀速错位移动 */
 body::after {
     content: '';
     position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.4) 0%, transparent 30%),
-        radial-gradient(ellipse at 90% 35%, rgba(173,216,230,0.3) 0%, transparent 25%),
-        repeating-linear-gradient(45deg, transparent 0px, rgba(255,255,255,0.08) 1px, transparent 3px);
+    inset: -4%;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(0deg,
+            transparent 0 43px,
+            rgba(215, 240, 246, 0.14) 43px 44px,
+            transparent 44px 97px,
+            rgba(255, 224, 216, 0.11) 97px 98px,
+            transparent 98px 151px),
+        repeating-linear-gradient(90deg,
+            transparent 0 61px,
+            rgba(215, 240, 246, 0.13) 61px 62px,
+            transparent 62px 113px,
+            rgba(255, 224, 216, 0.10) 113px 114px,
+            transparent 114px 173px),
+        linear-gradient(0deg, rgba(215, 240, 246, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(215, 240, 246, 0.13) 1px, transparent 1px),
+        repeating-linear-gradient(45deg, transparent 0px, rgba(255, 255, 255, 0.055) 1px, transparent 3px),
+        repeating-linear-gradient(-45deg, transparent 0px, rgba(235, 205, 198, 0.055) 1px, transparent 4px),
+        radial-gradient(ellipse at 50% 44%,
+            rgba(6, 20, 30, 0.20) 0%,
+            rgba(6, 18, 27, 0.10) 38%,
+            rgba(4, 14, 22, 0.58) 100%);
+    background-size:
+        220px 220px,
+        auto,
+        auto,
+        24px 24px,
+        24px 24px,
+        16px 16px,
+        22px 22px,
+        100% 100%;
+    background-position:
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        50% 50%;
     pointer-events: none;
-    animation: glowPulse 4s ease-in-out infinite;
+    animation: linearGridFlow 26s linear infinite;
 }
 
-@keyframes videoFlow {
-    0%, 100% { background-position: 0% 0%; }
-    25% { background-position: 100% 50%; }
-    50% { background-position: 100% 100%; }
-    75% { background-position: 0% 100%; }
-}
-
-@keyframes lightStreaks {
+@keyframes warmCoolFlow {
     0%, 100% {
-        background-position: 0% 0%, 0% 0%, 0 0, 0 0;
-        opacity: 0.8;
+        background-position:
+            0% 0%,
+            0% 0%,
+            0% 0%,
+            0% 0%,
+            0% 50%;
+    }
+    33% {
+        background-position:
+            100% 40%,
+            60% 100%,
+            80% 20%,
+            40% 80%,
+            100% 50%;
+    }
+    66% {
+        background-position:
+            40% 100%,
+            100% 30%,
+            20% 80%,
+            100% 20%,
+            50% 100%;
+    }
+}
+
+@keyframes coverDrift {
+    0% {
+        transform: scale(1.16) translate3d(-5%, -3.5%, 0) rotate(-3deg);
+        filter: blur(36px) saturate(1.55) brightness(0.90) contrast(1.05);
     }
     50% {
-        background-position: 100% 100%, 100% 50%, 40px 40px, 40px 40px;
-        opacity: 1;
+        transform: scale(1.26) translate3d(1%, 1.5%, 0) rotate(1deg);
+        filter: blur(46px) saturate(1.80) brightness(1.02) contrast(1.10);
+    }
+    100% {
+        transform: scale(1.20) translate3d(5%, -2.5%, 0) rotate(3deg);
+        filter: blur(40px) saturate(1.70) brightness(0.96) contrast(1.08);
     }
 }
 
-@keyframes glowPulse {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.1); }
+@keyframes linearGridFlow {
+    from {
+        background-position:
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            0 0,
+            50% 50%;
+    }
+    to {
+        background-position:
+            -220px 220px,
+            -151px 0,
+            0 -173px,
+            0 -120px,
+            120px 0,
+            80px -80px,
+            -66px -66px,
+            50% 50%;
+    }
 }
 
 /* 艺术字样式 */
@@ -80,20 +169,20 @@ body::after {
 .top-text,
 .bottom-text,
 .main-title {
-    font-family: 'Courier New', 'Courier', monospace;
+    font-family: 'Courier New', 'Courier', 'PingFang SC', 'Microsoft YaHei', monospace;
     font-size: 1rem;
     font-weight: normal;
-    background: linear-gradient(45deg, #FFFFFF, #CCCCCC, #999999, #666666, #333333, #000000);
+    background: linear-gradient(45deg, #F7FBFD, #CFE4EB, #8BB5C4, #E5CBC7, #F7FBFD);
     background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.6),
-        0 0 20px rgba(173, 216, 230, 0.4);
+        0 0 12px rgba(190, 230, 240, 0.35),
+        0 0 24px rgba(210, 165, 160, 0.22);
     margin: 0.5rem 0;
     letter-spacing: 0.05em;
-    animation: textFade 5s ease-in-out infinite, colorShift 8s ease-in-out infinite;
+    animation: textFade 5s ease-in-out infinite, colorShift 9s ease-in-out infinite;
 }
 
 .top-text    { animation-delay: 0s; }
@@ -101,17 +190,13 @@ body::after {
 .bottom-text { animation-delay: 2.5s; }
 
 @keyframes textFade {
-    0%, 100% { opacity: 0.6; transform: scale(0.95); }
-    50%      { opacity: 1;   transform: scale(1.05); }
+    0%, 100% { opacity: 0.68; transform: scale(0.95); }
+    50%      { opacity: 1;    transform: scale(1.05); }
 }
 
 @keyframes colorShift {
-    0%, 100% { background-position: 0% 50%;   filter: hue-rotate(0deg)   brightness(1); }
-    16.67%   { background-position: 20% 50%;  filter: hue-rotate(60deg)  brightness(1.1); }
-    33.33%   { background-position: 40% 50%;  filter: hue-rotate(120deg) brightness(0.9); }
-    50%      { background-position: 60% 50%;  filter: hue-rotate(180deg) brightness(1.2); }
-    66.67%   { background-position: 80% 50%;  filter: hue-rotate(240deg) brightness(0.8); }
-    83.33%   { background-position: 100% 50%; filter: hue-rotate(300deg) brightness(1); }
+    0%, 100% { background-position: 0% 50%;   filter: brightness(1); }
+    50%      { background-position: 100% 50%; filter: brightness(1.18); }
 }
 
 body.is-open {
@@ -154,7 +239,7 @@ body.is-open {
     width: min(440px, 100%);
     margin: auto;
     text-align: center;
-    color: #1c1c1c;
+    color: #eaf2f4;
 }
 
 .cover-wrap {
@@ -165,11 +250,11 @@ body.is-open {
     padding: 0;
     border: 0;
     border-radius: 22px;
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(14, 42, 56, 0.45);
     box-shadow:
-        0 18px 50px rgba(70, 70, 110, 0.22),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.75);
-    overflow: hidden;
+        0 20px 55px rgba(2, 10, 16, 0.65),
+        0 0 0 1px rgba(226, 240, 244, 0.20);
+    overflow: visible;
     cursor: pointer;
     transform: translateY(12px) scale(0.96);
     opacity: 0;
@@ -184,6 +269,9 @@ body.is-open {
     height: 100%;
     object-fit: cover;
     display: block;
+    border-radius: 22px;
+    position: relative;
+    z-index: 1;
 }
 
 .cover-wrap.is-missing img {
@@ -199,10 +287,12 @@ body.is-open {
     font-family: 'Courier New', Courier, monospace;
     font-size: 3rem;
     letter-spacing: 0.08em;
-    color: rgba(30, 30, 40, 0.72);
+    color: rgba(230, 240, 242, 0.75);
+    border-radius: 22px;
     background:
-        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.85), transparent 45%),
-        linear-gradient(145deg, #d7e4f5, #e7d4f2 55%, #f7fbff);
+        radial-gradient(circle at 72% 24%, rgba(196, 154, 148, 0.55), transparent 48%),
+        linear-gradient(145deg, #10384b, #1c6278 55%, #0a202d);
+    z-index: 1;
 }
 
 .cover-wrap.is-missing .cover-fallback {
@@ -213,12 +303,36 @@ body.is-open {
     position: absolute;
     inset: 8px;
     border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(220, 240, 246, 0.35);
     pointer-events: none;
+    z-index: 2;
+}
+
+/* 封面外圈晕开光晕 */
+.cover-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -18%;
+    border-radius: 50%;
+    background: radial-gradient(circle at center,
+        rgba(225, 244, 248, 0.55) 32%,
+        rgba(74, 166, 188, 0.46) 56%,
+        rgba(205, 160, 154, 0.28) 76%,
+        transparent 88%);
+    filter: blur(22px);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.28;
+    transition: opacity 0.7s ease;
 }
 
 body.is-playing .cover-ring {
     animation: ringPulse 3.6s ease-in-out infinite;
+}
+
+body.is-playing .cover-wrap::before {
+    opacity: 0.95;
+    animation: haloBreath 4.5s ease-in-out infinite;
 }
 
 @keyframes riseIn {
@@ -229,8 +343,13 @@ body.is-playing .cover-ring {
 }
 
 @keyframes ringPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15); }
-    50%      { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.08); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(225, 244, 248, 0.14); }
+    50%      { box-shadow: 0 0 0 8px rgba(225, 244, 248, 0.06); }
+}
+
+@keyframes haloBreath {
+    0%, 100% { transform: scale(0.95); opacity: 0.72; }
+    50%      { transform: scale(1.08); opacity: 1; }
 }
 
 .lyrics,
@@ -264,8 +383,8 @@ body.is-playing .cover-ring {
     padding: 0.35rem 0.5rem;
     line-height: 1.45;
     letter-spacing: 0.05em;
-    color: rgba(20, 20, 30, 0.28);
-    transition: color 0.35s ease, transform 0.35s ease;
+    color: rgba(218, 234, 240, 0.28);
+    transition: color 0.45s ease, transform 0.45s ease;
 }
 
 .lyric-line .lyric-en {
@@ -280,16 +399,18 @@ body.is-playing .cover-ring {
 }
 
 .lyric-line.is-active {
-    color: #16161c;
+    color: #f4f9fa;
     transform: scale(1.03);
+    text-shadow: 0 0 18px rgba(140, 210, 228, 0.28);
 }
 
 .lyric-line.is-active .lyric-zh {
     opacity: 0.88;
+    color: #d6e6ea;
 }
 
 .lyric-line.is-static {
-    color: rgba(20, 20, 30, 0.62);
+    color: rgba(225, 238, 242, 0.68);
     font-size: 1rem;
     letter-spacing: 0.05em;
 }
@@ -302,13 +423,13 @@ body.is-playing .cover-ring {
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.72rem;
     letter-spacing: 0.06em;
-    color: rgba(20, 20, 30, 0.55);
+    color: rgba(218, 234, 240, 0.58);
 }
 
 .progress {
     height: 3px;
     border-radius: 999px;
-    background: rgba(20, 20, 30, 0.12);
+    background: rgba(218, 234, 240, 0.18);
     cursor: pointer;
     position: relative;
 }
@@ -323,7 +444,7 @@ body.is-playing .cover-ring {
     height: 100%;
     width: 0;
     border-radius: inherit;
-    background: rgba(20, 20, 30, 0.72);
+    background: linear-gradient(90deg, rgba(120, 195, 212, 0.9), rgba(235, 245, 247, 0.92));
 }
 
 .hint {
@@ -332,7 +453,7 @@ body.is-playing .cover-ring {
     font-family: inherit;
     font-size: 0.75rem;
     letter-spacing: 0.04em;
-    color: rgba(20, 20, 30, 0.48);
+    color: rgba(218, 234, 240, 0.5);
 }
 
 @media (max-width: 640px) {
@@ -345,7 +466,6 @@ body.is-playing .cover-ring {
     }
 }
 
-/* 减少动效偏好：关闭循环动画，同时保证播放器元素可见 */
 @media (prefers-reduced-motion: reduce) {
     body,
     body::before,
@@ -354,6 +474,7 @@ body.is-playing .cover-ring {
     .bottom-text,
     .main-title,
     .cover-ring,
+    .cover-wrap::before,
     .artistic-text.is-leave {
         animation: none !important;
     }
@@ -365,6 +486,11 @@ body.is-playing .cover-ring {
         animation: none;
         opacity: 1;
         transform: none;
+    }
+
+    body.is-playing .cover-wrap::before {
+        animation: none;
+        opacity: 0.85;
     }
 
     .lyrics-track {
