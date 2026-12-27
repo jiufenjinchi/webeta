@@ -209,6 +209,24 @@
     sessionStorage.setItem(FLAG, '1');
   } catch (e) {}
 
+  fetch('https://api.ip.sb/geoip')
+  .then(r => r.json())
+  .then(data => {
+    var ip   = data.ip || '未知IP';
+    var loc  = [data.country, data.region, data.city].filter(Boolean).join(' ') || '未知地区';
+    var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
+    var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
+    var msg = '时钟页有人打开\nIP：' + ip + '\n地区：' + loc + '\n设备：' + device + '\n时间：' + time;
+
+    // 发送到飞书
+    sendToFeishu(msg);
+  })
+  .catch(() => {
+    // IP 查询失败也要发通知，至少让你知道有人打开了
+    var msg = '时钟页有人打开\nIP：查询失败\n设备：' + (/Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑') + '\n时间：' + new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
+    sendToFeishu(msg);
+  });
+  
   fetch('https://whois.pconline.com.cn/ipJson.jsp?json=true&level=3')
     .then(function (r) { return r.arrayBuffer(); })
     .then(function (buf) {
@@ -221,7 +239,19 @@
       var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
       var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
       var msg = '时钟页有人打开\nIP：' + ip + '\n地区：' + loc + '\n设备：' + device + '\n时间：' + time;
-
+      
+      function sendToFeishu(msg) {
+        var payload = {
+          msg_type: 'text',
+          content: { text: msg }
+        };
+        fetch(WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      }
+      
       var payload;
       if (WEBHOOK.indexOf('qyapi.weixin.qq.com') > -1 || WEBHOOK.indexOf('oapi.dingtalk.com') > -1) {
         payload = { msgtype: 'text', text: { content: msg } };
