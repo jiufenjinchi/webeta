@@ -203,83 +203,79 @@
 (function () {
   var WEBHOOK = 'https://open.feishu.cn/open-apis/bot/v2/hook/b90a85be-5019-4eaa-b302-fd887fb60dfd';
 
-  var FLAG = 'visited_clock_notified';
+  // 同一次会话只推一次；换了 key，更新后首次打开会触发一次
+  var FLAG = 'visited_clock_notified_2';
   try {
     if (sessionStorage.getItem(FLAG)) return;
     sessionStorage.setItem(FLAG, '1');
   } catch (e) {}
 
-  fetch('https://api.ip.sb/geoip')
-  .then(r => r.json())
-  .then(data => {
-    var ip   = data.ip || '未知IP';
-    var loc  = [data.country, data.region, data.city].filter(Boolean).join(' ') || '未知地区';
+  function sendToFeishu(msg) {
+    var payload = {
+      msg_type: 'text',
+      content: { text: msg }
+    };
+
+    fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    })
+    .then(function (r) { return r.text(); })
+    .then(function (t) { console.log('飞书返回：', t); })
+    .catch(function () {
+      // 兜底：无预检方式再试一次
+      fetch(WEBHOOK, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+    });
+  }
+
+  function report(ip, loc) {
     var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
     var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-    var msg = '时钟页有人打开\nIP：' + ip + '\n地区：' + loc + '\n设备：' + device + '\n时间：' + time;
-
-    // 发送到飞书
+    var msg = '时钟页有人打开\n'
+            + 'IP：' + ip + '\n'
+            + '地区：' + loc + '\n'
+            + '设备：' + device + '\n'
+            + '时间：' + time;
     sendToFeishu(msg);
-  })
-  .catch(() => {
-    // IP 查询失败也要发通知，至少让你知道有人打开了
-    var msg = '时钟页有人打开\nIP：查询失败\n设备：' + (/Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑') + '\n时间：' + new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-    sendToFeishu(msg);
-  });
-  
-  fetch('https://whois.pconline.com.cn/ipJson.jsp?json=true&level=3')
-    .then(function (r) { return r.arrayBuffer(); })
-    .then(function (buf) {
-      var text = new TextDecoder('gbk').decode(buf);
-      var ip   = (text.match(/"ip"\s*:\s*"([^"]*)"/)     || [])[1] || '未知IP';
-      var pro  = (text.match(/"pro"\s*:\s*"([^"]*)"/)    || [])[1] || '';
-      var city = (text.match(/"city"\s*:\s*"([^"]*)"/)   || [])[1] || '';
-      var area = (text.match(/"region"\s*:\s*"([^"]*)"/) || [])[1] || '';
-      var loc = [pro, city, area].filter(Boolean).join(' ') || '未知地区';
-      var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
-      var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-      var msg = '时钟页有人打开\nIP：' + ip + '\n地区：' + loc + '\n设备：' + device + '\n时间：' + time;
-      
-      function sendToFeishu(msg) {
-        var payload = {
-          msg_type: 'text',
-          content: { text: msg }
-        };
-        fetch(WEBHOOK, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: JSON.stringify(payload)
-        }).catch(() => {});
-      }
-      
-      var payload;
-      if (WEBHOOK.indexOf('qyapi.weixin.qq.com') > -1 || WEBHOOK.indexOf('oapi.dingtalk.com') > -1) {
-        payload = { msgtype: 'text', text: { content: msg } };
-      } else {
-        payload = { msg_type: 'text', content: { text: msg } };
-      }
-      var body = JSON.stringify(payload);
+  }
 
-      var sent = false;
-      if (navigator.sendBeacon) {
-        try {
-          sent = navigator.sendBeacon(WEBHOOK, new Blob([body], { type: 'application/json' }));
-        } catch (e) {}
-      }
-      if (!sent) {
-        fetch(WEBHOOK, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: body
-        }).catch(function () {});
-      }
+  // 主接口：可跨域、国内可用
+  fetch('https://api.vore.top/api/IPdata')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var ip = (d.ipinfo && d.ipinfo.text) || '未知IP';
+      var loc = [
+        d.ipdata && d.ipdata.info1,
+        d.ipdata && d.ipdata.info2,
+        d.ipdata && d.ipdata.info3
+      ].filter(Boolean).join(' ') || '未知地区';
+      report(ip, loc);
     })
-    .catch(function () {});
-    // 遇见你，我找到了人生的方向；
-    // 我的一切都只属于你！！永远。
+    .catch(function () {
+      // 备用接口
+      fetch('https://api.ip.sb/geoip')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var loc = [d.country, d.region, d.city].filter(Boolean).join(' ') || '未知地区';
+          report(d.ip || '未知IP', loc);
+        })
+        .catch(function () {
+          // IP 查不到也发通知
+          report('查询失败', '未知地区');
+        });
+    });
+
+  // 遇见你，我找到了人生的方向；
+  // 我的一切都只属于你！！永远。
 })();
 </script>
+
 <script>
   fetch('https://jiufenjinchi.jiufenjinchi.workers.dev/log').catch(() => {});
 </script>
