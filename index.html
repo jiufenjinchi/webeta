@@ -201,14 +201,7 @@
 
 <script>
 (function () {
-  var WEBHOOK = 'https://open.feishu.cn/open-apis/bot/v2/hook/b90a85be-5019-4eaa-b302-fd887fb60dfd';
-
-  // 同一次会话只推一次；换了 key，更新后首次打开会触发一次
-  var FLAG = 'visited_clock_notified_2';
-  try {
-    if (sessionStorage.getItem(FLAG)) return;
-    sessionStorage.setItem(FLAG, '1');
-  } catch (e) {}
+  var WEBHOOK = 'https://open.feishu.cn/open-apis/bot/v2/hook/f48d3efa-6550-4459-aec7-c7e1b75908df';
 
   function sendToFeishu(msg) {
     var payload = {
