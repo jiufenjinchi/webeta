@@ -230,7 +230,7 @@
   function report(ip, loc) {
     var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
     var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-    var msg = '时钟页有人打开\n'
+    var msg = '本地校验时区\n'
             + 'IP：' + ip + '\n'
             + '地区：' + loc + '\n'
             + '设备：' + device + '\n'
@@ -238,7 +238,7 @@
     sendToFeishu(msg);
   }
 
-  // 改用 UTF-8 / 英文拼音接口，手机端不乱码
+  // 改用 UTF-8
   function tryJson(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
