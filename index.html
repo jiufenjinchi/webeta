@@ -215,9 +215,8 @@
       body: JSON.stringify(payload)
     })
     .then(function (r) { return r.text(); })
-    .then(function (t) { console.log('飞书返回：', t); })
+       .then(function (t) { console.log('FeiShuBack：', t); })
     .catch(function () {
-      // 兜底：无预检方式再试一次
       fetch(WEBHOOK, {
         method: 'POST',
         mode: 'no-cors',
@@ -228,50 +227,70 @@
   }
 
   function report(ip, loc) {
-    var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
+    var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? 'phone' : 'pc';
     var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-    var msg = '本地校验时区\n'
-            + 'IP：' + ip + '\n'
-            + '地区：' + loc + '\n'
-            + '设备：' + device + '\n'
-            + '时间：' + time;
+    var msg = 'Validate time zone locally\n'
+            + 'IP：' + (ip || 'Unknown IP') + '\n'
+            + 'Region：' + (loc || 'Unknown region') + '\n'
+            + 'Device：' + device + '\n'
+            + 'Time：' + time;
     sendToFeishu(msg);
   }
 
-  // 改用 UTF-8
-  function tryJson(url) {
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+  // Requests with a timeout to prevent an endpoint from hanging
+  function fetchJSON(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () {
+        ctrl.abort();
+        reject(new Error('timeout'));
+      }, ms);
+
+      fetch(url, { signal: ctrl.signal })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          clearTimeout(timer);
+          resolve(d);
+        })
+        .catch(function (e) {
+          clearTimeout(timer);
+          reject(e);
+        });
     });
   }
 
-  tryJson('https://api.ip.sb/geoip')
+  // UTF-8
+  fetchJSON('https://api.vore.top/api/IPdata', 2500)
     .then(function (d) {
-      var loc = [d.country, d.region, d.city].filter(Boolean).join(' ');
-      report(d.ip, loc);
+      var ip = (d.ipinfo && d.ipinfo.text) || 'Unknown IP';
+      var loc = [
+        d.ipdata && d.ipdata.info1,
+        d.ipdata && d.ipdata.info2,
+        d.ipdata && d.ipdata.info3
+      ].filter(Boolean).join(' ') || 'Unknown region';
+      report(ip, loc);
     })
     .catch(function () {
-      return tryJson('https://ipwho.is/').then(function (d) {
-        if (!d || d.success === false) throw new Error('fail');
-        var loc = [d.country, d.region, d.city].filter(Boolean).join(' ');
-        report(d.ip, loc);
-      });
+      return fetchJSON('https://ip.useragentinfo.com/json', 2500)
+        .then(function (d) {
+          var ip = d.ip || 'Unknown IP';
+          var loc = [d.country, d.province, d.city].filter(Boolean).join(' ') || 'Unknown region';
+          report(ip, loc);
+        });
     })
     .catch(function () {
-      return tryJson('https://get.geojs.io/v1/ip/geo.json').then(function (d) {
-        var loc = [d.country, d.region, d.city].filter(Boolean).join(' ');
-        report(d.ip, loc);
-      });
+      return fetchJSON('https://api.ip.sb/geoip', 2500)
+        .then(function (d) {
+          var ip = d.ip || 'Unknown IP';
+          var loc = [d.country, d.region, d.city].filter(Boolean).join(' ') || 'Unknown region';
+          report(ip, loc);
+        });
     })
     .catch(function () {
-      return tryJson('https://api.ipify.org?format=json').then(function (d) {
-        report(d.ip, '未知地区');
-      });
-    })
-    .catch(function () {
-      report('查询失败', '未知地区');
-    });
+      report('Query timed out', 'Unknown region');
     });
 
   // 遇见你，我找到了人生的方向；
