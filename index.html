@@ -226,15 +226,166 @@
     });
   }
 
+  var MODEL_MAP = {
+    '23127PN0CC': 'Xiaomi 14',
+    '23116PN5BC': 'Xiaomi 14 Pro',
+    '24031PN0DC': 'Xiaomi 14 Ultra',
+    '23049RAD8C': 'Redmi K60 Ultra',
+    'ALN-AL00': 'Huawei Mate 60 Pro',
+    'ALN-AL80': 'Huawei Mate 60 Pro+',
+    'BRA-AL00': 'Huawei Pura 70',
+    'MNA-AL00': 'Huawei P60',
+    'PGT-AN00': 'Honor Magic5 Pro',
+    'PGT-AN10': 'Honor Magic5 Pro',
+    'V2309A': 'vivo X100',
+    'V2324A': 'vivo X100 Pro',
+    'PHZ110': 'OPPO Find X7',
+    'PJH110': 'OPPO Find X7 Ultra',
+    'PJD110': 'OnePlus 12',
+    'SM-S9180': 'Samsung Galaxy S23 Ultra',
+    'SM-S9110': 'Samsung Galaxy S23',
+    'SM-S9280': 'Samsung Galaxy S24 Ultra',
+    'SM-S9210': 'Samsung Galaxy S24'
+  };
+
+  function getIPhoneClass(w, h, dpr) {
+    var key = w + 'x' + h + '@' + dpr;
+    var map = {
+      '320x568@2': '4" class (5s/SE1)',
+      '375x667@2': '4.7" class (6/7/8/SE2/SE3)',
+      '375x812@3': '5.4"/5.8" class (X/XS/11 Pro/12-13 mini)',
+      '390x844@3': '6.1" class (12/13/14/15/16)',
+      '393x852@3': '6.1" class (14 Pro/15/15 Pro/16)',
+      '402x874@3': '6.3" class (16 Pro)',
+      '414x896@2': '6.1" class (XR/11)',
+      '414x896@3': '6.5" class (XS Max/11 Pro Max)',
+      '428x926@3': '6.7" class (12-14 Plus/Pro Max)',
+      '430x932@3': '6.7" class (14 Pro Max/15 Plus/15 Pro Max/16 Plus)',
+      '440x956@3': '6.9" class (16 Pro Max)'
+    };
+    return map[key] || '';
+  }
+
+  function detectDevice(apiModel) {
+    var ua = navigator.userAgent || '';
+    var platform = navigator.platform || '';
+    var touch = navigator.maxTouchPoints || 0;
+    var vendor = navigator.vendor || '';
+    var sw = screen.width || 0;
+    var sh = screen.height || 0;
+    var dpr = window.devicePixelRatio || 1;
+    var shortSide = Math.min(sw, sh);
+
+    var isIPad = /iPad/i.test(ua);
+    var isDirectIPhone = /iPhone|iPod/i.test(ua);
+    var isDesktopModeIPhone = !isDirectIPhone && !isIPad &&
+      /Macintosh|Mac OS X/i.test(ua) &&
+      platform === 'MacIntel' &&
+      touch > 1 &&
+      shortSide > 0 && shortSide < 500;
+
+    var isIPhone = isDirectIPhone || isDesktopModeIPhone ||
+      (/Apple Computer, Inc\./i.test(vendor) && /Mobile/i.test(ua));
+
+    var os = 'Unknown';
+    var mIos = ua.match(/iPhone OS ([\d_]+)/i) || ua.match(/OS ([\d_]+) like Mac OS X/i);
+    if (mIos) os = 'iOS ' + mIos[1].replace(/_/g, '.');
+    else {
+      var mAndroid = ua.match(/Android\s+([\d.]+)/i);
+      if (mAndroid) os = 'Android ' + mAndroid[1];
+      else if (/Windows/i.test(ua)) os = 'Windows';
+      else if (/Macintosh/i.test(ua)) os = 'macOS';
+      else if (/Linux/i.test(ua)) os = 'Linux';
+    }
+
+    var browser = 'Unknown browser';
+    var mMm = ua.match(/MicroMessenger\/([\d.]+)/i);
+    var mQq = ua.match(/QQ\/([\d.]+)/i);
+    var mEdg = ua.match(/Edg(?:A|iOS)?\/([\d.]+)/i);
+    var mChrome = ua.match(/CriOS\/([\d.]+)/i) || ua.match(/Chrome\/([\d.]+)/i);
+    var mSafari = ua.match(/Version\/([\d.]+).*Safari/i);
+
+    if (mMm) browser = 'WeChat ' + mMm[1];
+    else if (mQq) browser = 'QQ ' + mQq[1];
+    else if (/Quark/i.test(ua)) browser = 'Quark';
+    else if (/UCBrowser/i.test(ua)) browser = 'UC';
+    else if (mEdg) browser = 'Edge ' + mEdg[1];
+    else if (mChrome) browser = (/iPhone|iPad/i.test(ua) ? 'Chrome iOS ' : 'Chrome ') + mChrome[1];
+    else if (mSafari) browser = 'Safari ' + mSafari[1];
+
+    var deviceLabel = 'PC / Other (Not iPhone)';
+    var modelRaw = '';
+    var modelName = '';
+
+    if (isIPhone) {
+      var cls = getIPhoneClass(sw, sh, dpr);
+      deviceLabel = 'iPhone' + (isDesktopModeIPhone ? ' (Desktop Mode)' : '') +
+                    (cls ? ' · ' + cls : '');
+    } else if (isIPad) {
+      deviceLabel = 'iPad (Not iPhone)';
+    } else if (/Android/i.test(ua)) {
+      var mAndroidModel = ua.match(/Android\s+[\d.]+;\s*([^;)]+)/i);
+      var uaModel = mAndroidModel ? mAndroidModel[1].replace(/\s*Build\/.*$/i, '').trim() : '';
+      if (/^(K|Mobile|wv|U|Linux|Android)$/i.test(uaModel)) uaModel = '';
+
+      modelRaw = (apiModel || uaModel || '').trim();
+      if (/^(K|Mobile|wv|U|Linux|Android)$/i.test(modelRaw)) modelRaw = '';
+
+      modelName = MODEL_MAP[modelRaw] || modelRaw;
+
+      deviceLabel = 'Android · ' + (modelName || 'model not exposed') + ' (Not iPhone)';
+    }
+
+    return {
+      deviceLabel: deviceLabel,
+      os: os,
+      browser: browser,
+      screen: sw + 'x' + sh + ' @' + dpr,
+      ua: ua
+    };
+  }
+
   function report(ip, loc) {
-    var device = /Mobile|iPhone|Android/i.test(navigator.userAgent) ? 'phone' : 'pc';
     var time = new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
-    var msg = 'Validate time zone locally\n'
-            + 'IP：' + (ip || 'Unknown IP') + '\n'
-            + 'Region：' + (loc || 'Unknown region') + '\n'
-            + 'Device：' + device + '\n'
-            + 'Time：' + time;
-    sendToFeishu(msg);
+
+    function finish(apiModel) {
+      var dev = detectDevice(apiModel);
+      var msg = 'Validate time zone locally\n'
+              + 'IP：' + (ip || 'Unknown IP') + '\n'
+              + 'Region：' + (loc || 'Unknown region') + '\n'
+              + 'Device：' + dev.deviceLabel + '\n'
+              + 'OS：' + dev.os + '\n'
+              + 'Browser：' + dev.browser + '\n'
+              + 'Screen：' + dev.screen + '\n'
+              + 'Time：' + time + '\n'
+              + 'UA：' + dev.ua;
+      sendToFeishu(msg);
+    }
+
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        finish('');
+      }, 800);
+
+      navigator.userAgentData.getHighEntropyValues(['model'])
+        .then(function (v) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          finish(v && v.model ? v.model : '');
+        })
+        .catch(function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          finish('');
+        });
+    } else {
+      finish('');
+    }
   }
 
   // Requests with a timeout to prevent an endpoint from hanging
